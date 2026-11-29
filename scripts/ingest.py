@@ -17,4 +17,4 @@ out_path = f"data/processed/chunks_{args.chunk_size}_{args.overlap}.jsonl"
 save_chunks(chunks, out_path)
 
 print(f"Saved {len(chunks)} chunks to {out_path}")
-print(f"Dropped {dropped} bibliography-looking chunks")
+print(f"Dropped {dropped} bibliography/table-looking chunks")

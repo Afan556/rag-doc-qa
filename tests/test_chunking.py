@@ -1,4 +1,6 @@
-from src.rag.ingest import chunk_text, clean_text, looks_like_references
+from src.rag.ingest import chunk_text, clean_text, looks_like_references, mostly_numbers
+
+
 
 
 def test_chunks_are_not_longer_than_chunk_size():
@@ -28,3 +30,9 @@ def test_reference_chunk_is_detected():
            "Title. arXiv preprint. C. Wu. 2017. D. Ko. 2018. E. Ng. 2019.")
     assert looks_like_references(ref)
     assert not looks_like_references("SBERT is faster than InferSent on GPU.")
+
+
+def test_number_table_is_detected():
+    table = "Claude 59.9% 55.9% 56.8% 57.2% 60.1% GPT 75.8% 57.2% 53.8% 55.4% 63.2%"
+    assert mostly_numbers(table)
+    assert not mostly_numbers("SBERT is faster than InferSent on GPU.")

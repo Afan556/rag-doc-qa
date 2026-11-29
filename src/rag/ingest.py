@@ -61,6 +61,10 @@ def looks_like_references(text):
     has_citation_words = "Proceedings" in text or "arXiv" in text or "pages " in text
     return len(years) >= 5 and has_citation_words
 
+def mostly_numbers(text):
+    """True for table-like chunks where a big share of characters are digits."""
+    digits = sum(ch.isdigit() for ch in text)
+    return digits / len(text) > 0.25
 
 def ingest_folder(raw_dir, chunk_size=800, overlap=100):
     """Return (chunks, number_of_dropped_reference_chunks)."""
@@ -69,7 +73,7 @@ def ingest_folder(raw_dir, chunk_size=800, overlap=100):
     for pdf_path in sorted(Path(raw_dir).glob("*.pdf")):
         for page in load_pdf(pdf_path):
             for piece in chunk_text(page["text"], chunk_size, overlap):
-                if looks_like_references(piece):
+                if looks_like_references(piece) or mostly_numbers(piece):
                     dropped += 1
                     continue
                 all_chunks.append({
