@@ -13,6 +13,33 @@ def clean_text(text):
     text = re.sub(r"([a-z])- ([a-z])", r"\1\2", text)    # "trans- former" -> "transformer"
     return text
 
+YEAR = re.compile(r"\b(?:19|20)\d{2}[a-z]?\b")
+REF_HEADING = re.compile(r"\b(?:References|REFERENCES|Bibliography)\b")
+APPENDIX = re.compile(r"\b(?:APPENDIX|Appendix)\b")
+
+
+def strip_references(pages):
+    """Remove the bibliography: from the 'References' heading until an 'Appendix' heading (or the end)."""
+    kept = []
+    in_refs = False
+    for page in pages:
+        text = page["text"]
+        if in_refs:
+            m = APPENDIX.search(text)
+            if not m:
+                continue  # still inside the bibliography, skip the page
+            text = text[m.start():]
+            in_refs = False
+        else:
+            m = REF_HEADING.search(text)
+            # only treat it as the real heading if citation-looking years follow it
+            if m and len(YEAR.findall(text[m.end():])) >= 3:
+                text = text[:m.start()].strip()
+                in_refs = True
+        if text:
+            kept.append({"page": page["page"], "text": text})
+    return kept
+
 
 def load_pdf(path):
     """Read a PDF and return a list of {"page": int, "text": str}."""
@@ -71,7 +98,7 @@ def ingest_folder(raw_dir, chunk_size=800, overlap=100):
     all_chunks = []
     dropped = 0
     for pdf_path in sorted(Path(raw_dir).glob("*.pdf")):
-        for page in load_pdf(pdf_path):
+        for page in strip_references(load_pdf(pdf_path)):
             for piece in chunk_text(page["text"], chunk_size, overlap):
                 if looks_like_references(piece) or mostly_numbers(piece):
                     dropped += 1
