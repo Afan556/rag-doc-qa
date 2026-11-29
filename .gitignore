@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.ipynb_checkpoints/
+data/processed/*
+!data/processed/.gitkeep
+*.faiss
+*.pkl
+chroma_db/
+.pytest_cache/
+.ruff_cache/
+data/raw/*.pdf
