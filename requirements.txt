@@ -4,3 +4,6 @@ pytest>=8.0
 ruff>=0.5
 pypdf>=4.0
 tqdm>=4.66
+numpy>=1.26
+sentence-transformers>=3.0
+faiss-cpu>=1.8
