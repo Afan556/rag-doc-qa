@@ -1,0 +1,17 @@
+[
+  {
+    "question": "How does ColBERT late interaction work?",
+    "source": "colebert.pdf",
+    "phrases": ["maxsim", "maximum similarity"]
+  },
+  {
+    "question": "What does Lost in the Middle say about where relevant documents are placed?",
+    "source": "lim.pdf",
+    "phrases": ["primacy bias", "beginning or end"]
+  },
+  {
+    "question": "What metrics does RAGAS use to measure faithfulness?",
+    "source": "ragas.pdf",
+    "phrases": ["inferred from the context", "set of statements"]
+  }
+]
