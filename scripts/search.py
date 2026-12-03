@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
-sys.stdout.reconfigure(encoding="utf-8")  # stop Windows console from choking on special characters
+sys.stdout.reconfigure(encoding="utf-8")
 
 from dotenv import load_dotenv
 
@@ -14,7 +14,9 @@ load_dotenv()
 
 parser = argparse.ArgumentParser()
 parser.add_argument("query")
-parser.add_argument("-k", type=int, default=5)
+parser.add_argument("-k", type=int, default=5, help="how many results to show")
+parser.add_argument("--rerank", action="store_true", help="rerank the candidates with a cross-encoder")
+parser.add_argument("--candidates", type=int, default=20, help="how many chunks to rerank")
 args = parser.parse_args()
 
 model = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
@@ -24,6 +26,15 @@ retriever = Retriever(
     model,
 )
 
-for rank, r in enumerate(retriever.search(args.query, args.k), start=1):
-    print(f"{rank}. [{r['source']} p{r['page']}] score={r['score']:.3f}")
+if args.rerank:
+    from src.rag.rerank import Reranker
+
+    candidates = retriever.search(args.query, args.candidates)
+    results = Reranker().rerank(args.query, candidates, args.k)
+else:
+    results = retriever.search(args.query, args.k)
+
+for rank, r in enumerate(results, start=1):
+    extra = f" rerank={r['rerank_score']:.2f}" if "rerank_score" in r else ""
+    print(f"{rank}. [{r['source']} p{r['page']}] dense={r['score']:.3f}{extra}")
     print(f"   {r['text'][:250]}...\n")
