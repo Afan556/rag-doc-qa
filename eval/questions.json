@@ -1,0 +1,34 @@
+[
+  {
+    "id": "q01",
+    "type": "explain",
+    "question": "How does ColBERT late interaction work?",
+    "source": "colebert.pdf",
+    "phrases": ["maxsim", "maximum similarity"],
+    "reference_answer": "Queries and documents are encoded separately into sets of contextual embeddings, and relevance is computed afterwards with cheap MaxSim operations between the two sets."
+  },
+  {
+    "id": "q02",
+    "type": "explain",
+    "question": "Where in a long input should relevant documents be placed for the best language model performance?",
+    "source": "lim.pdf",
+    "phrases": ["primacy bias", "beginning or end"],
+    "reference_answer": "At the very beginning or end of the context; performance degrades when the relevant information is in the middle."
+  },
+  {
+    "id": "q03",
+    "type": "lookup",
+    "question": "How is the faithfulness score computed in Ragas?",
+    "source": "ragas.pdf",
+    "phrases": ["number of statements that were supported"],
+    "reference_answer": "An LLM extracts statements from the answer and checks each against the context; the score is the number of supported statements divided by the total number of statements."
+  },
+  {
+    "id": "q31",
+    "type": "unanswerable",
+    "question": "Does the Self-RAG paper report results on the MMLU benchmark?",
+    "source": null,
+    "phrases": [],
+    "reference_answer": ""
+  }
+]
